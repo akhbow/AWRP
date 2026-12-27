@@ -1,5 +1,7 @@
 # Asymmetric Windowing Recurrence Plots (AWRP) for EEG-Based Emotion Recognition
 
+[![Dr. Dwi Wahyu Prabowo | Fasilkom UNDA](https://img.shields.io/badge/Dr._Dwi_Wahyu_Prabowo-Fasilkom_UNDA-0B2A4A?labelColor=A31F34)](https://bowo.staff.unda.ac.id)
+
 This repository contains the official implementation of the AWRP encoding process from the paper:
 
 **"Enhancing EEG-Based Emotion Recognition Using Asymmetric Windowing Recurrence Plots"**  
