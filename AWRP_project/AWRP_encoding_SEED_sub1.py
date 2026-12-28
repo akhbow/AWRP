@@ -162,7 +162,7 @@ def main():
     memory_records = [res[0] for res in results]
     time_records = [res[1] for res in results]
 
-    with open('avg_time-memory_usage_AWRP_{Constants.SEGMENT_LENGTH}.txt', 'w') as file:
+    with open(f'avg_time-memory_usage_AWRP_{Constants.SEGMENT_LENGTH}.txt', 'w') as file:
         file.write(f"Total Memory Used: {sum(memory_records)} MB\n")
         file.write(f"Average Memory Per AWRP: {sum(memory_records)/len(memory_records)} MB\n")
         file.write(f"Standard Deviation of Memory Per AWRP: {np.std(memory_records)} MB\n")
