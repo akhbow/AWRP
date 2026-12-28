@@ -23,7 +23,7 @@ class Constants:
     PERCENTAGE_THRESHOLD = 10
     NUM_CHANNEL = 64
 
-# The window size, denoted as SEGMENT_LENGTH, is constrained to be a perfect square. This requirement necessitates adherence to the following formula:
+# The window size, denoted as SEGMENT_LENGTH, must satisfy the following formula:
 # SEGMENT_LENGTH = 2 * i^2
 # where i is a positive integer belonging to the set {1, 2, 3, 4, ...}.
 
