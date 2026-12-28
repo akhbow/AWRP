@@ -1,6 +1,6 @@
 # Asymmetric Windowing Recurrence Plots (AWRP) for EEG-Based Emotion Recognition
 
-[![Dr. Dwi Wahyu Prabowo, S.Si., M.Eng. | Fasilkom UNDA](https://img.shields.io/badge/Dr._Dwi_Wahyu_Prabowo%2C_S.Si.%2C_M.Eng.-Fasilkom_UNDA-0B2A4A?labelColor=A31F34)](https://bowo.staff.unda.ac.id) ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white) [![Use: academic only](https://img.shields.io/badge/Use-Academic_only-lightgrey)](#-license)
+[![Dr. Dwi Wahyu Prabowo, S.Si., M.Eng. | Fasilkom UNDA](https://img.shields.io/badge/Dr._Dwi_Wahyu_Prabowo%2C_S.Si.%2C_M.Eng.-Fasilkom_UNDA-0B2A4A?labelColor=A31F34)](https://bowo.staff.unda.ac.id) ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white) [![Use: academic only](https://img.shields.io/badge/Use-Academic_only-lightgrey)](#license)
 
 This repository contains the official implementation of the AWRP encoding process from the paper:
 
@@ -8,12 +8,12 @@ This repository contains the official implementation of the AWRP encoding proces
 *Published in IEEE Access, 2024*  
 DOI: [10.1109/ACCESS.2024.3409384](https://doi.org/10.1109/ACCESS.2024.3409384)
 
-## 📁 Contents
+## Contents
 
 - `AWRP_encoding_DEAP.py`: AWRP generator for the DEAP dataset (32 subjects, 40 trials each, 32 channels).
 - `AWRP_encoding_SEED_sub1.py`: AWRP generator for subject 1 of the SEED dataset (15 trials, 64 channels).
 
-## 🧠 Method Overview
+## Method Overview
 
 This implementation converts EEG signals into Asymmetric Windowing Recurrence Plots (AWRPs) by:
 1. Segmenting EEG signals into fixed-length windows.
@@ -22,7 +22,7 @@ This implementation converts EEG signals into Asymmetric Windowing Recurrence Pl
 4. Arranging ARPs into a 2D image grid to form the final AWRP.
 5. Saving AWRPs as `.png` images per subject-trial-channel.
 
-## ⚙️ Requirements
+## Requirements
 
 - Python 3.8+
 - NumPy
@@ -39,7 +39,7 @@ Install with:
 pip install numpy scipy matplotlib opencv-python pyts pillow psutil
 ```
 
-## 🚀 How to Run
+## How to Run
 
 For DEAP dataset (32 subjects):
 ```bash
@@ -51,9 +51,9 @@ For SEED dataset (subject 1 only):
 python AWRP_encoding_SEED_sub1.py
 ```
 
-> 🔧 **Note**: The SEED script is tailored for subject 1. To process other subjects, trial key names (`djc_eegX`) must be updated accordingly based on the SEED dataset's structure.
+> The SEED script is tailored for subject 1. To process other subjects, trial key names (`djc_eegX`) must be updated accordingly based on the SEED dataset's structure.
 
-## 📂 Output
+## Output
 
 - AWRPs are saved as `.png` images in folders:
   - `AWRP_DEAP_8/`
@@ -61,7 +61,7 @@ python AWRP_encoding_SEED_sub1.py
 - Timing and memory usage logs are written to:
   - `avg_time-memory_usage_AWRP_8.txt`
 
-## 📄 Citation
+## Citation
 
 If you use this code, please cite our paper:
 
@@ -76,6 +76,6 @@ If you use this code, please cite our paper:
 }
 ```
 
-## 🧾 License
+## License
 
 This code is for academic use only. For other purposes, please contact the authors.

@@ -75,16 +75,12 @@ class ImageProcessor:
         return combined
 
     @staticmethod
-    # Construct the AWRP from ARPs in memory
     def construct_awrp_from_arps(imgs, window_size):
-        # Check if the total number of images is equal to the window size
         if len(imgs) != window_size/2:
             raise ValueError("The total number of images must be equal to the specified window size.")
 
-        # Determine the number of rows and images per row
         images_per_row = int((window_size/2) ** 0.5)  # Assuming the window forms a square grid
 
-        # Stitch images row-wise and then concatenate rows to form the final AWRP
         awrp_rows = []
         for row in range(images_per_row):
             start_index = row * images_per_row
@@ -124,7 +120,7 @@ class ImageProcessor:
                     img = Image.open(temp_filename)
                     img_resized = img.resize((918, 918), Image.ANTIALIAS)
 
-                    # Extract the trial number from the trial_key (assuming 'djc_eeg' is a constant prefix)
+                    # SEED uses the 'djc_eeg' prefix for subject 1 trial keys.
                     trial_number = int(re.search(r'djc_eeg(\d+)', trial_key).group(1))
 
                     filename = f'AWRP_SEED_{Constants.SEGMENT_LENGTH}/sub_01_exp_{sub+1:02d}_trial_{trial_number:02d}_ch_{chn+1:02d}.png'
@@ -138,7 +134,6 @@ class ImageProcessor:
 
 def generate_and_record_awrp(args):
     sub, trial_key = args
-    # Initialize classes
     subjects = ['sub_01_1.mat','sub_01_2.mat','sub_01_3.mat']
     data_processor = DataProcessor(subjects)
     rp_generator = RecurrencePlotGenerator()
@@ -147,7 +142,6 @@ def generate_and_record_awrp(args):
     initial_memory = psutil.Process(os.getpid()).memory_info().rss / 1024 ** 2
     start_time = time.time()
 
-    # Generate AWRP
     image_processor.save_awrp_for_trial(sub, trial_key, rp_generator, data_processor)
 
     final_memory = psutil.Process(os.getpid()).memory_info().rss / 1024 ** 2
@@ -157,7 +151,6 @@ def generate_and_record_awrp(args):
     return memory_used, time_taken
 
 def main():
-        # Create AWRP directory
     try:
         os.makedirs(f'AWRP_SEED_{Constants.SEGMENT_LENGTH}')
     except FileExistsError:
@@ -169,7 +162,6 @@ def main():
     memory_records = [res[0] for res in results]
     time_records = [res[1] for res in results]
 
-    # Open a text file in write mode
     with open('avg_time-memory_usage_AWRP_{Constants.SEGMENT_LENGTH}.txt', 'w') as file:
         file.write(f"Total Memory Used: {sum(memory_records)} MB\n")
         file.write(f"Average Memory Per AWRP: {sum(memory_records)/len(memory_records)} MB\n")
